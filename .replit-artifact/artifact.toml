@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Don Don Footscray"
+version = "1.0.0"
+id = "artifacts/don-don-footscray"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21874
+
+[services.development]
+run = "pnpm --filter @workspace/don-don-footscray run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/don-don-footscray", "run", "build" ]
+publicDir = "artifacts/don-don-footscray/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21874"
+BASE_PATH = "/"
